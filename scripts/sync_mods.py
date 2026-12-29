@@ -14,6 +14,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from apply_patches import apply_patches
+
 BASE = Path("/usr/games/pzserver")
 CONFIG = Path(__file__).resolve().parent.parent / "config"
 SERVER_DIR = BASE / "data/Server"
@@ -39,12 +41,22 @@ def read_collection(collection_id):
     return [child["publishedfileid"] for child in children if child.get("filetype", 0) == 0]
 
 
-def read_titles(ids):
-    titles = {}
+def read_details(ids):
+    details = {}
     for start in range(0, len(ids), 100):
         for item in api("GetPublishedFileDetails", "itemcount", ids[start:start + 100])["publishedfiledetails"]:
-            titles[item["publishedfileid"]] = item.get("title") if item.get("result") == 1 else None
-    return titles
+            if item.get("result") == 1:
+                details[item["publishedfileid"]] = item
+    return details
+
+
+def find_outdated(details):
+    manifest = BASE / "server/steamapps/workshop/appworkshop_108600.acf"
+    text = manifest.read_text(errors="replace") if manifest.is_file() else ""
+    installed = text.partition('"WorkshopItemsInstalled"')[2].partition('"WorkshopItemDetails"')[0]
+    times = dict(re.findall(r'"(\d+)"\s*\{[^}]*?"timeupdated"\s*"(\d+)"', installed))
+    return [item for item, info in details.items()
+            if times.get(item) != str(info["time_updated"]) or not (CONTENT / item / "mods").is_dir()]
 
 
 def download(ids):
@@ -191,8 +203,8 @@ def main():
     text = ini.read_text(encoding="utf-8")
 
     ids = arguments.list.read_text().split() if arguments.list else read_collection(rules["server_collection"])
-    titles = read_titles(ids)
-    unavailable = [item for item in ids if not titles.get(item)]
+    details = read_details(ids)
+    unavailable = [item for item in ids if item not in details]
     if unavailable:
         sys.exit(f"Удалены или скрыты в Steam: {', '.join(unavailable)}. Уберите их из коллекции.")
 
@@ -200,7 +212,7 @@ def main():
     print(f"В списке {len(ids)} модов, на сервере {len(old)}.")
     for item in ids:
         if item not in old:
-            print(f"  + {item} {titles[item]}")
+            print(f"  + {item} {details[item]['title']}")
     for item in old:
         if item not in ids:
             print(f"  - {item}")
@@ -215,7 +227,11 @@ def main():
     if subprocess.run(["systemctl", "is-active", "--quiet", "pzserver"], check=False).returncode == 0:
         sys.exit("Сервер запущен. Сначала остановите его: systemctl stop pzserver")
 
-    download(ids)
+    outdated = find_outdated(details)
+    print(f"Скачать или обновить: {len(outdated)}")
+    if outdated:
+        download(outdated)
+    apply_patches(CONTENT, CONFIG.parent / "patches/patches.json", ids)
     selected = select(read_mods(ids), set(rules["exclude_mods"]), rules["game_version"])
     mod_ids = order(selected, rules["load_first"])
 
