@@ -183,6 +183,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="скачать моды и записать настройки")
     parser.add_argument("--list", type=Path, help="взять ID из файла, а не из коллекции")
+    parser.add_argument("--force", action="store_true", help="разрешить удаление больше 10 модов сразу")
     arguments = parser.parse_args()
 
     rules = json.loads((CONFIG / "rules.json").read_text(encoding="utf-8"))
@@ -203,6 +204,10 @@ def main():
     for item in old:
         if item not in ids:
             print(f"  - {item}")
+
+    removed = [item for item in old if item not in ids]
+    if len(removed) > 10 and not arguments.force:
+        sys.exit(f"Пропало сразу {len(removed)} модов, похоже на ошибку. Если так и задумано, добавьте --force.")
 
     if not arguments.apply:
         print("Это просмотр. Чтобы применить, запустите с --apply.")
