@@ -43,6 +43,6 @@ Run the installer again after a game update. On Linux, run it after mod updates 
 
 - `config/` — настройки сервера, песочницы и порядка загрузки
 - `mods/` — списки модов: ID Мастерской и Mod ID для набора в игре
-- `patches/` — исправления модов для Linux
+- `patches/` — исправления модов: регистр имён для Linux, нечитаемые игрой текстуры для всех
 - `scripts/pz` — управление сервером
 - `update-collections.cmd` — отправляет в коллекции Steam отличия от `mods/`

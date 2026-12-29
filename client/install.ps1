@@ -87,6 +87,27 @@ if (-not $hasAgent) {
     [IO.File]::WriteAllText($launcher, $changed)
 }
 
+Add-Type -AssemblyName System.Drawing
+$patches = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot '..\patches\patches.json') | ConvertFrom-Json
+foreach ($patch in $patches | Where-Object { $_.type -eq 'png_8bit' -and $ids -contains $_.mod }) {
+    $count = 0
+    foreach ($file in Get-ChildItem -Path (Join-Path $content "$($patch.mod)\$($patch.files)") -ErrorAction SilentlyContinue) {
+        $bytes = [IO.File]::ReadAllBytes($file.FullName)
+        # Байт 24 заголовка PNG хранит глубину, байт 25 - тип цвета; палитру (3) игра читает при любой глубине.
+        if ($bytes[24] -eq 8 -or $bytes[25] -eq 3) {
+            continue
+        }
+        $image = New-Object Drawing.Bitmap (New-Object IO.MemoryStream (, $bytes))
+        $area = New-Object Drawing.Rectangle 0, 0, $image.Width, $image.Height
+        $copy = $image.Clone($area, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+        $copy.Save($file.FullName, [Drawing.Imaging.ImageFormat]::Png)
+        $copy.Dispose()
+        $image.Dispose()
+        $count++
+    }
+    Write-Host "Патч / patch: $($patch.name), $count"
+}
+
 $preset = "Monika's Server"
 $mods = @(Get-Content -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot '..\mods\mod-ids.txt') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $active = Join-Path $UserDir 'mods\default.txt'
@@ -111,5 +132,5 @@ if ($changed) {
 }
 Write-Host "Набор модов выбран / mod preset selected: $preset ($($mods.Count))"
 
-Write-Host 'Готово. После обновления игры запустите скрипт ещё раз.' -ForegroundColor Green
-Write-Host 'Done. Run this again after a game update.' -ForegroundColor Green
+Write-Host 'Готово. После обновления игры или модов запустите скрипт ещё раз.' -ForegroundColor Green
+Write-Host 'Done. Run this again after a game or mod update.' -ForegroundColor Green

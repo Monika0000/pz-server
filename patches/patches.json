@@ -14,5 +14,19 @@
     "type": "lowercase_copy",
     "source": "mods/damnlib",
     "files": "**/media/AnimSets/**/*.xml"
+  },
+  {
+    "mod": "2684285534",
+    "name": "Spongie's Clothing",
+    "reason": "Игра не читает серые PNG с глубиной 1 бит, и Viewpoint из-за такой маски отключается.",
+    "type": "png_8bit",
+    "files": "mods/Spongie Clothing/common/media/textures/clothes/Spongie/Jacket/Masks/ShortSleeve/ShortClosedMasks/Waist.png"
+  },
+  {
+    "mod": "3461415167",
+    "name": "Bicycle",
+    "reason": "Игра не читает PNG с глубиной 16 бит на канал.",
+    "type": "png_8bit",
+    "files": "mods/Bicycle/*/media/textures/Item_BicycleOffroadWheel.png"
   }
 ]
