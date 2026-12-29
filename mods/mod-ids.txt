@@ -1,6 +1,7 @@
 PROJECTRVInterior42
 ZombieBuddy
 Viewpoint
+Lugli_FastLoading
 damnlib
 damnlibGlass
 YAPZLib
