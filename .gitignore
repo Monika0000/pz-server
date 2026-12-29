@@ -1,0 +1,11 @@
+# Пароли, ключи и живые данные сервера
+*password*
+*.key
+*.pem
+*.env
+*.db
+*.log
+*.bak
+data/
+backups/
+__pycache__/

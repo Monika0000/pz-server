@@ -1,0 +1,49 @@
+#!/bin/bash
+# Управление сервером: pz <команда>
+set -euo pipefail
+repo=/opt/pz-server
+base=/usr/games/pzserver
+
+as_server() { runuser -u pzserver -- env HOME=$base PYTHONDONTWRITEBYTECODE=1 "$@"; }
+
+backup() {
+  mkdir -p /var/backups/pzserver
+  chmod 700 /var/backups/pzserver
+  local file=/var/backups/pzserver/$(date +%Y%m%d-%H%M%S).tar.gz
+  tar -C $base/data --ignore-failed-read -czf "$file" Server db $([ -d $base/data/Saves ] && echo Saves)
+  ls -1t /var/backups/pzserver/*.tar.gz | tail -n +8 | xargs -r rm --
+  echo "Копия: $file ($(du -h "$file" | cut -f1))"
+}
+
+case "${1:-help}" in
+  start|stop|restart) systemctl "$1" pzserver ;;
+  status) systemctl status pzserver --no-pager | head -12; free -h ;;
+  log) journalctl -u pzserver -n "${2:-100}" --no-pager ;;
+  console) shift; systemctl is-active --quiet pzserver && printf '%s\n' "$*" > /run/pzserver/console ;;
+  diff) git -C $repo pull --ff-only -q; as_server python3 $repo/scripts/sync_mods.py ;;
+  backup)
+    was=$(systemctl is-active pzserver || true)
+    systemctl stop pzserver
+    backup
+    [ "$was" != active ] || systemctl start pzserver ;;
+  update)
+    git -C $repo pull --ff-only
+    install -m 644 $repo/config/pzserver.service /etc/systemd/system/pzserver.service
+    systemctl daemon-reload
+    systemctl stop pzserver
+    backup
+    as_server $base/steamcmd/steamcmd.sh +force_install_dir $base/server +login anonymous +app_update 380870 +quit
+    as_server python3 $repo/scripts/sync_mods.py --apply
+    as_server python3 $repo/scripts/configure.py
+    systemctl start pzserver
+    echo "Запущено. Журнал: pz log" ;;
+  *) cat <<'H'
+pz start | stop | restart | status
+pz log [строк]        журнал сервера
+pz console <команда>  команда в консоль игры, например: pz console players
+pz diff               что изменилось в коллекции Steam, без применения
+pz backup             резервная копия с короткой остановкой
+pz update             остановка, копия, обновление игры, модов и настроек, запуск
+H
+  ;;
+esac

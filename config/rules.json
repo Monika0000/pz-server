@@ -1,0 +1,8 @@
+{
+  "server_name": "monika",
+  "game_version": "42.23",
+  "server_collection": "3865899251",
+  "load_first": ["PROJECTRVInterior42", "ZombieBuddy", "Viewpoint", "damnlib", "damnlibGlass", "YAPZLib"],
+  "exclude_mods": ["81deloreanDMC12BTTF", "82firebirdKITT", "ViewpointTrueWeathersGameplay"],
+  "maps": ["map_distanciado", "Muldraugh, KY"]
+}

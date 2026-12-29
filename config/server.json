@@ -1,0 +1,38 @@
+{
+  "ini": {
+    "PublicName": "Monika's Server!",
+    "PublicDescription": "[RU/EN] Хардкорный PvE, зима, Project Viewpoint обязателен. Hardcore PvE, winter start, Project Viewpoint required.",
+    "ServerWelcomeMessage": "Добро пожаловать на Monika's Server! <LINE> PvE, холодная зима, часть зомби бегает. Берегите тепло и друг друга. <LINE> <LINE> Welcome to Monika's Server! <LINE> PvE, harsh winter, some zombies sprint. Stay warm and look after each other.",
+    "Public": "false",
+    "Open": "false",
+    "MaxPlayers": "16",
+    "PVP": "false",
+    "UPnP": "false",
+    "PauseEmpty": "true",
+    "PlayerSafehouse": "true",
+    "SafehouseDaySurvivedToClaim": "1",
+    "SafehouseAllowTrepass": "false",
+    "SafehouseAllowFire": "false",
+    "SafehouseAllowLoot": "false",
+    "SafehouseAllowRespawn": "true",
+    "SafehouseAllowNonResidential": "true",
+    "SledgehammerOnlyInSafehouse": "true",
+    "SaveWorldEveryMinutes": "15",
+    "BackupsPeriod": "360",
+    "BackupsCount": "8",
+    "BackupsOnStart": "true"
+  },
+  "sandbox": {
+    "Zombies": 3,
+    "StartMonth": 12,
+    "StartDay": 1,
+    "ZombieLore.Speed": 4,
+    "ZombieLore.SprinterPercentage": 10,
+    "FoodLootNew": 0.6,
+    "CannedFoodLootNew": 0.4,
+    "RangedWeaponLootNew": 0.6,
+    "AmmoLootNew": 0.4,
+    "WeaponLootNew": 0.4,
+    "MedicalLootNew": 0.4
+  }
+}
