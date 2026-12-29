@@ -6,6 +6,12 @@ base=/usr/games/pzserver
 
 as_server() { runuser -u pzserver -- env HOME=$base PYTHONDONTWRITEBYTECODE=1 "$@"; }
 
+# Лимит systemd на частые запуски нужен против падений по кругу, а не против ручных перезапусков.
+start() {
+  systemctl reset-failed pzserver 2>/dev/null || true
+  systemctl start pzserver
+}
+
 backup() {
   mkdir -p /var/backups/pzserver
   chmod 700 /var/backups/pzserver
@@ -16,7 +22,9 @@ backup() {
 }
 
 case "${1:-help}" in
-  start|stop|restart) systemctl "$1" pzserver ;;
+  stop) systemctl stop pzserver ;;
+  start) start ;;
+  restart) systemctl stop pzserver; start ;;
   status) systemctl status pzserver --no-pager | head -12; free -h ;;
   log) journalctl -u pzserver -n "${2:-100}" --no-pager ;;
   console) shift; systemctl is-active --quiet pzserver && printf '%s\n' "$*" > /run/pzserver/console ;;
@@ -25,7 +33,7 @@ case "${1:-help}" in
     was=$(systemctl is-active pzserver || true)
     systemctl stop pzserver
     backup
-    [ "$was" != active ] || systemctl start pzserver ;;
+    [ "$was" != active ] || start ;;
   update)
     git -C $repo pull --ff-only
     install -m 644 $repo/config/pzserver.service /etc/systemd/system/pzserver.service
@@ -35,7 +43,7 @@ case "${1:-help}" in
     as_server $base/steamcmd/steamcmd.sh +force_install_dir $base/server +login anonymous +app_update 380870 +quit
     as_server python3 $repo/scripts/sync_mods.py --apply
     as_server python3 $repo/scripts/configure.py
-    systemctl start pzserver
+    start
     echo "Запущено. Журнал: pz log" ;;
   *) cat <<'H'
 pz start | stop | restart | status
