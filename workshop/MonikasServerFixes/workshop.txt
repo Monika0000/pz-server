@@ -1,0 +1,17 @@
+version=1
+title=Monika's Server Fixes
+description=Small compatibility fixes for the mods used on Monika's Server!
+description=
+description=- Visible Construction: no error on joining a game in 42.23.
+description=- Lethal Stealth: no error on joining a multiplayer server.
+description=
+description=The original mods are not included and not modified.
+description=
+description=Небольшие исправления совместимости для модов сервера Monika's Server!
+description=
+description=- Visible Construction: нет ошибки при входе в игру в 42.23.
+description=- Lethal Stealth: нет ошибки при входе на сервер.
+description=
+description=Сами моды не включены и не изменены.
+tags=Build 42;Misc;Multiplayer
+visibility=public

@@ -1,0 +1,7 @@
+name=Monika's Server Fixes
+id=MonikasServerFixes
+description=Small compatibility fixes for the mods of Monika's Server.
+poster=poster.png
+modversion=1.0.0
+versionMin=42.23
+loadModAfter=\ViewpointConstruction,\LethalStealth
