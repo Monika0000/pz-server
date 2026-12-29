@@ -1,10 +1,48 @@
 # Monika's Server! — Project Zomboid
 
-Настройки и скрипты сервера Project Zomboid (Build 42, Project Viewpoint).
+Хардкорный PvE-сервер с Project Viewpoint (Build 42). / Hardcore PvE server with Project Viewpoint (Build 42).
 
-- `config/server.json` — настройки сервера и песочницы
-- `config/rules.json` — коллекция Steam, порядок загрузки и выключенные моды
-- `mods/` — проверенные списки ID из Мастерской
+## Установка для игроков
+
+1. Скачайте архив: **Code → Download ZIP**, и распакуйте его целиком.
+2. Закройте Project Zomboid, Steam оставьте запущенным.
+3. Запустите установщик:
+   - Windows: `install-windows.cmd`
+   - Linux: `sh install-linux.sh` (нужен Python 3)
+4. В Steam откроются две коллекции. В каждой нажмите **«Подписаться на всё»**, вернитесь в окно установщика и нажмите Enter.
+5. Запустите игру. ZombieBuddy спросит про Java-моды: разрешите моды из этих коллекций.
+
+Установщик ставит ZombieBuddy в папку игры, добавляет набор модов `Monika's Server` и выбирает его. Ваш прежний список модов сохраняется набором `Backup <дата>`. На Linux он также исправляет имена файлов у модов.
+
+После обновления игры запустите установщик ещё раз. На Linux делайте это и после обновления модов.
+
+**Java-моды имеют полный доступ к компьютеру.** Разрешайте только те, которым доверяете.
+
+## Installation for players
+
+1. Download the archive with **Code → Download ZIP** and unpack all of it.
+2. Close Project Zomboid and keep Steam running.
+3. Run the installer:
+   - Windows: `install-windows.cmd`
+   - Linux: `sh install-linux.sh` (Python 3 required)
+4. Two Steam collections will open. Click **Subscribe to all** in each, return to the installer window and press Enter.
+5. Start the game. When ZombieBuddy asks about Java mods, allow the ones from these collections.
+
+The installer puts ZombieBuddy into the game folder, adds the `Monika's Server` mod preset and selects it. Your previous mod list is kept as a `Backup <date>` preset. On Linux it also fixes mod file names.
+
+Run the installer again after a game update. On Linux, run it after mod updates too.
+
+**Java mods have full access to your computer.** Allow only the ones you trust.
+
+## Коллекции / Collections
+
+- [Server Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=3865899251)
+- [Client Mods (Viewpoint)](https://steamcommunity.com/sharedfiles/filedetails/?id=3865900491)
+
+## Файлы для администратора
+
+- `config/` — настройки сервера, песочницы и порядка загрузки
+- `mods/` — списки модов: ID Мастерской и Mod ID для набора в игре
+- `patches/` — исправления модов для Linux
 - `scripts/pz` — управление сервером
-
-Список модов: [Server Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=3865899251).
+- `update-collections.cmd` — отправляет в коллекции Steam отличия от `mods/`
