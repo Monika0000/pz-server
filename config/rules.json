@@ -3,6 +3,8 @@
   "game_version": "42.23",
   "server_collection": "3865899251",
   "load_first": ["PROJECTRVInterior42", "ZombieBuddy", "Viewpoint", "Lugli_FastLoading", "damnlib", "damnlibGlass", "YAPZLib"],
-  "exclude_mods": ["81deloreanDMC12BTTF", "82firebirdKITT", "ViewpointTrueWeathersGameplay"],
+  "exclude_mods": ["81deloreanDMC12BTTF", "82firebirdKITT", "ViewpointTrueWeathersGameplay",
+    "TombBodyTex", "TombBodyTexDOLL", "SPNCCFaces", "TombBodyCompatBootsExp", "TombBodyCompatBootsExpVanilla",
+    "Ladders4220", "Ladders42204"],
   "maps": ["map_distanciado", "Muldraugh, KY"]
 }
