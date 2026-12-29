@@ -1,4 +1,5 @@
 version=1
+id=3866012444
 title=Monika's Server Fixes
 description=Small compatibility fixes for the mods used on Monika's Server!
 description=
