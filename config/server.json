@@ -4,7 +4,7 @@
     "PublicDescription": "[RU/EN] Хардкорный PvE, зима, Project Viewpoint обязателен. Hardcore PvE, winter start, Project Viewpoint required.",
     "ServerWelcomeMessage": "Добро пожаловать на Monika's Server! <LINE> PvE, холодная зима, часть зомби бегает. Берегите тепло и друг друга. <LINE> <LINE> Welcome to Monika's Server! <LINE> PvE, harsh winter, some zombies sprint. Stay warm and look after each other.",
     "Public": "false",
-    "Open": "false",
+    "Open": "true",
     "MaxPlayers": "16",
     "PVP": "false",
     "UPnP": "false",
