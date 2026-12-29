@@ -1,4 +1,4 @@
-﻿param([switch]$Check, [string]$Steam, [string]$UserDir = (Join-Path $env:USERPROFILE 'Zomboid'))
+﻿param([switch]$Check, [switch]$NoOpen, [string]$Steam, [string]$UserDir = (Join-Path $env:USERPROFILE 'Zomboid'))
 $ErrorActionPreference = 'Stop'
 $collections = @('3865899251', '3865900491')
 
@@ -36,11 +36,11 @@ if ($ids.Count -eq 0) {
     Stop-Install 'Steam не вернул состав коллекций / Steam returned no collection items'
 }
 
-function Get-Missing {
-    @($ids | Where-Object { -not (Test-Path -LiteralPath (Join-Path $content "$_\mods")) })
+function Get-Missing($Items) {
+    , @($Items | Where-Object { -not (Test-Path -LiteralPath (Join-Path $content "$_\mods")) })
 }
 
-$missing = Get-Missing
+$missing = Get-Missing $ids
 Write-Host "Игра / game: $game"
 Write-Host "Моды / mods: $($ids.Count - $missing.Count) / $($ids.Count)"
 $launcher = Join-Path $game 'ProjectZomboid64.json'
@@ -54,17 +54,21 @@ if (Get-Process ProjectZomboid64 -ErrorAction SilentlyContinue) {
     Stop-Install 'Закройте игру и запустите скрипт снова / Close the game and run this again'
 }
 
-if ($missing.Count) {
-    Write-Host 'Откроются две страницы Steam. На каждой нажмите «Подписаться на всё».'
-    Write-Host "Two Steam pages will open. Click 'Subscribe to all' on each."
-    foreach ($collection in $collections) {
-        Start-Process "steam://url/CommunityFilePage/$collection"
-        Read-Host 'Подписались? Enter / Subscribed? Press Enter' | Out-Null
+foreach ($collection in $response.response.collectiondetails) {
+    $missing = Get-Missing $collection.children.publishedfileid
+    if (-not $missing.Count) {
+        continue
+    }
+    Write-Host 'В Steam откроется коллекция. Нажмите «Подписаться на всё», дальше установщик продолжит сам.'
+    Write-Host "A Steam collection will open. Click 'Subscribe to all', the installer will continue by itself."
+    Write-Host "https://steamcommunity.com/sharedfiles/filedetails/?id=$($collection.publishedfileid)"
+    if (-not $NoOpen) {
+        Start-Process "steam://url/CommunityFilePage/$($collection.publishedfileid)"
     }
     while ($missing.Count) {
         Write-Host "`rОсталось скачать / left to download: $($missing.Count)   " -NoNewline
         Start-Sleep -Seconds 3
-        $missing = Get-Missing
+        $missing = Get-Missing $missing
     }
     Write-Host ''
 }

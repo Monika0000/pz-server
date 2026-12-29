@@ -29,17 +29,18 @@ STEAM_DIRS = [
 ]
 
 
-def read_mod_ids():
+def read_collections():
     data = {"collectioncount": len(COLLECTIONS)}
     for index, collection in enumerate(COLLECTIONS):
         data[f"publishedfileids[{index}]"] = collection
     url = "https://api.steampowered.com/ISteamRemoteStorage/GetCollectionDetails/v1/"
     with urllib.request.urlopen(url, urllib.parse.urlencode(data).encode(), timeout=30) as response:
         details = json.loads(response.read())["response"]["collectiondetails"]
-    ids = {child["publishedfileid"] for item in details for child in item.get("children", [])}
-    if not ids:
+    collections = {item["publishedfileid"]: [child["publishedfileid"] for child in item.get("children", [])]
+                   for item in details}
+    if not all(collections.values()):
         sys.exit("Steam не вернул состав коллекций / Steam returned no collection items")
-    return sorted(ids)
+    return collections
 
 
 def find_library(steam):
@@ -54,20 +55,21 @@ def find_library(steam):
     sys.exit("Project Zomboid не найден / not found. Укажите папку Steam / pass the Steam folder: --steam PATH")
 
 
-def wait_for_mods(content, ids):
-    missing = [item for item in ids if not (content / item / "mods").is_dir()]
-    if not missing:
-        return
-    print("Откроются две страницы Steam. На каждой нажмите «Подписаться на всё».")
-    print("Two Steam pages will open. Click 'Subscribe to all' on each.")
-    for collection in COLLECTIONS:
-        subprocess.run(["xdg-open", f"steam://url/CommunityFilePage/{collection}"], check=False)
-        input("Подписались? Enter / Subscribed? Press Enter ")
-    while missing:
-        print(f"\rОсталось скачать / left to download: {len(missing)}   ", end="", flush=True)
-        time.sleep(3)
-        missing = [item for item in missing if not (content / item / "mods").is_dir()]
-    print()
+def wait_for_mods(content, collections):
+    for collection, ids in collections.items():
+        missing = [item for item in ids if not (content / item / "mods").is_dir()]
+        if not missing:
+            continue
+        print("В Steam откроется коллекция. Нажмите «Подписаться на всё», дальше установщик продолжит сам.")
+        print("A Steam collection will open. Click 'Subscribe to all', the installer will continue by itself.")
+        print(f"https://steamcommunity.com/sharedfiles/filedetails/?id={collection}")
+        if shutil.which("xdg-open"):
+            subprocess.run(["xdg-open", f"steam://url/CommunityFilePage/{collection}"], check=False)
+        while missing:
+            print(f"\rОсталось скачать / left to download: {len(missing)}   ", end="", flush=True)
+            time.sleep(3)
+            missing = [item for item in missing if not (content / item / "mods").is_dir()]
+        print()
 
 
 def install_zombiebuddy(game, content):
@@ -133,7 +135,8 @@ def main():
     library = find_library(arguments.steam)
     game = library / "steamapps/common/ProjectZomboid"
     content = library / "steamapps/workshop/content/108600"
-    ids = read_mod_ids()
+    collections = read_collections()
+    ids = sorted({item for items in collections.values() for item in items})
     ready = sum((content / item / "mods").is_dir() for item in ids)
     print(f"Игра / game: {game}\nМоды / mods: {ready} / {len(ids)}")
     if arguments.check:
@@ -141,7 +144,7 @@ def main():
     if subprocess.run(["pgrep", "-f", "ProjectZomboid64"], stdout=subprocess.DEVNULL, check=False).returncode == 0:
         sys.exit("Закройте игру и запустите скрипт снова / Close the game and run this again")
 
-    wait_for_mods(content, ids)
+    wait_for_mods(content, collections)
     install_zombiebuddy(game, content)
     apply_patches(content, ROOT / "patches/patches.json", ids)
     activate_preset(arguments.user_dir or find_user_dir(library))

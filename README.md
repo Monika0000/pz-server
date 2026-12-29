@@ -9,7 +9,7 @@
 3. Запустите установщик:
    - Windows: `install-windows.cmd`
    - Linux: `sh install-linux.sh` (нужен Python 3)
-4. В Steam откроются две коллекции. В каждой нажмите **«Подписаться на всё»**, вернитесь в окно установщика и нажмите Enter.
+4. В Steam откроется коллекция. Нажмите **«Подписаться на всё»**: установщик дождётся загрузки и продолжит сам.
 5. Запустите игру. ZombieBuddy спросит про Java-моды: разрешите моды из этих коллекций.
 
 Установщик ставит ZombieBuddy в папку игры, добавляет набор модов `Monika's Server` и выбирает его. Ваш прежний список модов сохраняется набором `Backup <дата>`. На Linux он также исправляет имена файлов у модов.
@@ -25,7 +25,7 @@
 3. Run the installer:
    - Windows: `install-windows.cmd`
    - Linux: `sh install-linux.sh` (Python 3 required)
-4. Two Steam collections will open. Click **Subscribe to all** in each, return to the installer window and press Enter.
+4. A Steam collection will open. Click **Subscribe to all**: the installer waits for the download and continues by itself.
 5. Start the game. When ZombieBuddy asks about Java mods, allow the ones from these collections.
 
 The installer puts ZombieBuddy into the game folder, adds the `Monika's Server` mod preset and selects it. Your previous mod list is kept as a `Backup <date>` preset. On Linux it also fixes mod file names.
