@@ -5,6 +5,7 @@
   "load_first": ["PROJECTRVInterior42", "ZombieBuddy", "Viewpoint", "Lugli_FastLoading", "damnlib", "damnlibGlass", "YAPZLib"],
   "exclude_mods": ["81deloreanDMC12BTTF", "82firebirdKITT", "ViewpointTrueWeathersGameplay",
     "TombBodyTex", "TombBodyTexDOLL", "SPNCCFaces", "TombBodyCompatBootsExp", "TombBodyCompatBootsExpVanilla",
-    "Ladders4220", "Ladders42204", "ViewpointDeepWaterAnyPack"],
+    "Ladders4220", "Ladders42204", "ViewpointDeepWaterAnyPack",
+    "ProjectViewpointQOLControllerSupport"],
   "maps": ["map_distanciado", "Muldraugh, KY"]
 }
