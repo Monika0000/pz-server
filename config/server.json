@@ -23,7 +23,6 @@
     "BackupsOnStart": "true"
   },
   "sandbox": {
-    "Zombies": 3,
     "StartMonth": 12,
     "StartDay": 1,
     "ZombieLore.Speed": 4,
@@ -33,6 +32,8 @@
     "RangedWeaponLootNew": 0.6,
     "AmmoLootNew": 0.4,
     "WeaponLootNew": 0.4,
-    "MedicalLootNew": 0.4
+    "MedicalLootNew": 0.4,
+    "AirdropMod.AirdropMode": 2,
+    "AirdropMod.MJEventEnabled": "false"
   }
 }
