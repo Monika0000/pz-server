@@ -1,0 +1,11 @@
+name=Monika's Video Memory
+id=MonikasVideoMemory
+description=Frees video memory lost in the graphics driver and reports what fills the rest. Client only.
+poster=poster.png
+modversion=0.3.0
+versionMin=42.23
+require=\ZombieBuddy
+loadModAfter=\Viewpoint
+ZBVersionMin=2.3.0
+javaJarFile=media/java/client/MonikasVideoMemory.jar
+javaPkgName=monikas.videomemory

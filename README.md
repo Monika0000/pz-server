@@ -45,5 +45,6 @@ Run the installer again after a game update. On Linux, run it after mod updates 
 - `mods/` — списки модов: ID Мастерской и Mod ID для набора в игре; [`NOTES.md`](mods/NOTES.md) — заметки: что убрано и почему, известные проблемы
 - `patches/` — исправления модов: регистр имён для Linux, нечитаемые игрой текстуры для всех
 - `workshop/` — свои моды сервера; `link-workshop.cmd` показывает их игре для загрузки в Мастерскую
+- `java/` — исходники Java-модов; `python scripts/build_video_memory.py` собирает мод для видеопамяти, `--sign` подписывает его
 - `scripts/pz` — управление сервером
 - `update-collections.cmd` — отправляет в коллекции Steam отличия от `mods/`

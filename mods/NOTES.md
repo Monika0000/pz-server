@@ -47,7 +47,17 @@
 - **Knox Underground (3811471690)** создаёт пещеры и канализацию вместе с миром. Добавлять и убирать только с новым миром. Дополнение для Viewpoint (3839374873) его автор в игре не проверял.
 - **Aftermath (3861471562)** меняет города при загрузке участков, в том числе уже посещённых.
 
-План мода для видеопамяти: [`docs/vram-mod-plan.md`](../docs/vram-mod-plan.md).
+## Monika's Video Memory (3866544167)
+
+Клиентский Java-мод, исходники в `java/MonikasVideoMemory`. Проверен с игрой 42.23.0 и Viewpoint 0.1.7.2 на Radeon RX 9070 XT (30.12.2026). Замеры и решения: [`docs/vram-mod-plan.md`](../docs/vram-mod-plan.md).
+
+- **Что делает:** создаёт текстуры глубины плиток сразу в однобайтном формате. С драйвером AMD это около 750 МБ видеопамяти. На NVIDIA, Intel и Linux не проверялся.
+- **Перепись:** клавиша Pause сохраняет в `Zomboid/Lua/MonikasVideoMemory` отчёт о том, что занимает видеопамять.
+- **Выключить:** `enabled=false` в `Zomboid/Lua/MonikasVideoMemory/settings.properties`.
+- **После обновления игры или Viewpoint** мод сам выключается и пишет в лог `is off: checked with …`. Чтобы вернуть его: проверить, что `TileDepthTexture` и загрузка глубины в FastLoading не изменились, поправить версии в `Main.java`, собрать `python scripts/build_video_memory.py`, сравнить перепись с `depthTiles=true` и `false` и посмотреть на полы, стены и деревья.
+- **Подпись:** `python scripts/build_video_memory.py --sign`, после каждой сборки заново. Ключ лежит вне репозитория, в `~/.signing/zombiebuddy.key`. Строка `JavaModZBS:…`, которую печатает скрипт, должна быть в открытом профиле Steam: если `.zbs` есть, а ключа в профиле нет, ZombieBuddy блокирует мод у всех.
+- **Где включён:** в клиентской коллекции (`mods/client.txt`) и в наборе для игроков (`mods/mod-ids.txt`). В `mods/server.txt` не добавлять: серверный список обязателен для каждого игрока.
+- **Настройки Viewpoint:** пресет шейдерпака при запуске переписывает его параметры. Чтобы `pack.default.shadowResolution` в файле подействовал, нужен `packPreset.default=Custom`.
 
 ## Перед добавлением мода
 

@@ -108,6 +108,7 @@ MoreDamagedObjects
 Ladders4222
 ViewpointDeepWater
 MonikasServerFixes
+MonikasVideoMemory
 ProjectViewpointQOL
 proximity-inventory-b42
 BetterGeneratorInfo
